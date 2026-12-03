@@ -214,7 +214,7 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       const d = Object.fromEntries(new FormData(form));
-      const txt = `Bonjour Majesty Watches,\n\n${d.message.trim()}\n\n— ${d.nom.trim()}${d.telephone ? ' · ' + d.telephone.trim() : ''}\n(Objet : ${d.objet})`;
+      const txt = `Bonjour Majesty Watches,\n\n${d.message.trim()}\n\n— ${d.nom.trim()}\n(Objet : ${d.objet})`;
       const via = e.submitter?.value || 'wa';
       const url = via === 'mail'
         ? `mailto:${form.dataset.email}?subject=${encodeURIComponent(d.objet + ' — site Majesty Watches')}&body=${encodeURIComponent(txt)}`

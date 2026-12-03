@@ -604,10 +604,7 @@ function pagesStatic() {
 <section class="sec sec-tight">
   <div class="wrap text-grid">
     <form class="form" data-form data-wa="${waNumber}" data-email="${esc(C.email)}">
-      <div class="form-row">
-        <label><span>Nom</span><input name="nom" required autocomplete="name"></label>
-        <label><span>Téléphone (facultatif)</span><input name="telephone" type="tel" autocomplete="tel"></label>
-      </div>
+      <label><span>Nom</span><input name="nom" required autocomplete="name"></label>
       <label><span>Objet</span>
         <select name="objet"><option>Achat d’une montre</option><option>Vendre ma montre</option><option>Recherche personnalisée</option><option>Autre</option></select>
       </label>
