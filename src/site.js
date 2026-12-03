@@ -207,22 +207,20 @@
     });
   }
 
-  // Formulaire de contact (FormSubmit, envoi sans rechargement)
+  // Formulaire de contact : le message s'ouvre déjà rédigé dans WhatsApp (ou la messagerie)
   const form = $('[data-form]');
   if (form) {
-    const msg = $('[data-form-msg]', form);
-    form.addEventListener('submit', async e => {
+    form.addEventListener('submit', e => {
       e.preventDefault();
-      const btn = $('button[type=submit]', form);
-      btn.disabled = true; msg.textContent = 'Envoi en cours…';
-      try {
-        const data = Object.fromEntries(new FormData(form));
-        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        const json = await res.json().catch(() => ({}));
-        if (res.ok && String(json.success) === 'true') { form.reset(); msg.textContent = 'Merci, votre message a bien été envoyé. Nous vous répondons très vite.'; }
-        else throw new Error();
-      } catch { msg.textContent = 'L’envoi a échoué. Écrivez-nous directement sur WhatsApp ou par e-mail.'; }
-      btn.disabled = false;
+      if (!form.reportValidity()) return;
+      const d = Object.fromEntries(new FormData(form));
+      const txt = `Bonjour Majesty Watches,\n\n${d.message.trim()}\n\n— ${d.nom.trim()}${d.telephone ? ' · ' + d.telephone.trim() : ''}\n(Objet : ${d.objet})`;
+      const via = e.submitter?.value || 'wa';
+      const url = via === 'mail'
+        ? `mailto:${form.dataset.email}?subject=${encodeURIComponent(d.objet + ' — site Majesty Watches')}&body=${encodeURIComponent(txt)}`
+        : `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(txt)}`;
+      if (via === 'mail' || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) location.href = url;
+      else window.open(url, '_blank', 'noopener');
     });
   }
 })();

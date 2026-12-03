@@ -485,3 +485,6 @@ a.g-score:hover { border-color: var(--navy); }
   .maison-img { width: 46% !important; right: 2%; bottom: 4%; }
 }
 .maison-img { width: 40%; }
+.form-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.form-note { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.hp { display: none; }

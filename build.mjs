@@ -603,20 +603,20 @@ function pagesStatic() {
 <section class="page-hd"><div class="wrap"><p class="eyebrow">Contact</p><h1 class="display-s">Écrivez-nous</h1><p class="lead">Une question sur une montre, une estimation, une recherche&nbsp;? Nous vous répondons rapidement — le plus simple reste WhatsApp.</p></div></section>
 <section class="sec sec-tight">
   <div class="wrap text-grid">
-    <form class="form" data-form action="https://formsubmit.co/ajax/${esc(C.email)}" method="post">
-      <input type="hidden" name="_subject" value="Nouveau message — site Majesty Watches">
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <form class="form" data-form data-wa="${waNumber}" data-email="${esc(C.email)}">
       <div class="form-row">
         <label><span>Nom</span><input name="nom" required autocomplete="name"></label>
-        <label><span>Téléphone</span><input name="telephone" type="tel" autocomplete="tel"></label>
+        <label><span>Téléphone (facultatif)</span><input name="telephone" type="tel" autocomplete="tel"></label>
       </div>
-      <label><span>E-mail</span><input name="email" type="email" required autocomplete="email"></label>
       <label><span>Objet</span>
         <select name="objet"><option>Achat d’une montre</option><option>Vendre ma montre</option><option>Recherche personnalisée</option><option>Autre</option></select>
       </label>
-      <label><span>Message</span><textarea name="message" rows="6" required></textarea></label>
-      <button class="btn" type="submit">Envoyer le message ${icon.arrow}</button>
-      <p class="form-msg" data-form-msg role="status"></p>
+      <label><span>Message</span><textarea name="message" rows="6" required placeholder="Référence, modèle, question…"></textarea></label>
+      <div class="form-btns">
+        <button class="btn" type="submit" value="wa">Envoyer sur WhatsApp ${icon.arrow}</button>
+        <button class="btn btn-ghost" type="submit" value="mail">Envoyer par e-mail</button>
+      </div>
+      <p class="form-note">Votre message s’ouvre, déjà rédigé, dans WhatsApp ou votre messagerie : il ne reste qu’à appuyer sur « Envoyer ».</p>
     </form>
     ${contactAside('Bonjour Majesty Watches, ')}
   </div>
