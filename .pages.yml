@@ -100,7 +100,7 @@ content:
       - { name: titre_petit, label: Petite ligne du titre, description: "Ex. : Trouvez la montre", type: string }
       - { name: titre_grand, label: Grande ligne du titre, description: "Ex. : qui vous correspond", type: string }
       - { name: texte, label: Texte de présentation, type: text }
-      - { name: photo_ordinateur, label: Grande photo (ordinateur), description: Format paysage, très bonne qualité., type: image }
+      - { name: photo_ordinateur, label: Grande photo (ordinateur), description: "Format paysage, très bonne qualité.", type: image }
       - { name: photo_ipad, label: Grande photo (iPad), description: "Facultatif : format portrait.", type: image }
       - { name: photo_iphone, label: Grande photo (iPhone), description: "Facultatif : format portrait.", type: image }
       - name: engagements
