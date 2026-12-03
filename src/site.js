@@ -180,15 +180,31 @@
       if (e.key === 'ArrowRight') go(Math.min(i + 1, thumbs.length - 1));
       if (e.key === 'ArrowLeft') go(Math.max(i - 1, 0));
     });
+    // Visionneuse : clic sur la photo principale → plein écran ; clic sur l'image → zoom (suit la souris)
     const lb = $('[data-lb]');
-    const lbImg = $('img', lb);
-    $$('[data-zoom]', track).forEach(b => b.addEventListener('click', () => {
-      lbImg.src = b.dataset.zoom; lbImg.alt = $('img', b)?.alt || '';
-      lb.hidden = false; document.body.style.overflow = 'hidden';
-    }));
-    const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
-    lb.addEventListener('click', close);
-    addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+    const lbImg = $('[data-lb-stage] img', lb), slides = $$('[data-zoom]', track), countEl = $('[data-lb-count]', lb);
+    let cur = 0;
+    const show = i => {
+      cur = (i + slides.length) % slides.length;
+      lb.classList.remove('is-zoom'); lbImg.style.transformOrigin = '';
+      lbImg.src = slides[cur].dataset.zoom; lbImg.alt = $('img', slides[cur])?.alt || '';
+      if (countEl) countEl.textContent = `${cur + 1} / ${slides.length}`;
+    };
+    slides.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; }));
+    const close = () => { lb.hidden = true; lb.classList.remove('is-zoom'); document.body.style.overflow = ''; go(cur); };
+    const setOrigin = e => { const r = lbImg.getBoundingClientRect(); lbImg.style.transformOrigin = `${((e.clientX - r.left) / r.width * 100).toFixed(1)}% ${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`; };
+    lbImg.addEventListener('click', e => { e.stopPropagation(); if (!lb.classList.contains('is-zoom')) setOrigin(e); lb.classList.toggle('is-zoom'); });
+    lbImg.addEventListener('mousemove', e => { if (lb.classList.contains('is-zoom')) { lbImg.style.transition = 'none'; setOrigin(e); requestAnimationFrame(() => { lbImg.style.transition = ''; }); } });
+    $('[data-lb-stage]', lb).addEventListener('click', e => { if (e.target === e.currentTarget) close(); });
+    $('[data-lb-x]', lb).addEventListener('click', close);
+    $('[data-lb-prev]', lb)?.addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+    $('[data-lb-next]', lb)?.addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+    addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+    });
   }
 
   // Formulaire de contact (FormSubmit, envoi sans rechargement)

@@ -5,7 +5,7 @@ contact:
   ville: France
 
 accueil:
-  titre: Trouvez la montre qui vous correspond
+  titre: Trouvez la montre|qui vous correspond
   texte: Des pièces uniques, sélectionnées avec soin. Pour le plaisir d’offrir, de collectionner, ou tout simplement de porter une montre qui a du caractère.
   image: /images/site/hero-large.jpg
   image_tablette: /images/site/hero-tablette.jpg
@@ -24,11 +24,11 @@ google:
 
 engagements:
   - titre: Montres authentiques
-    texte: Chaque pièce est sélectionnée et contrôlée avec soin.
+    texte: Chaque montre est expertisée et certifiée authentique.
   - titre: Achat · Vente · Échange
     texte: Achetez, vendez ou échangez votre montre en toute simplicité.
   - titre: Livraison sécurisée
-    texte: Chaque envoi est sécurisé et assuré.
+    texte: Transport assuré et sécurisé jusqu’à votre domicile.
   - titre: Paiement sécurisé
     texte: Des solutions de paiement sécurisées.
 
@@ -53,6 +53,7 @@ temoignages:
     texte: "Merci Mickaël pour cette transaction en tout point conforme à mes attentes, pour la rapidité, le service et la gentillesse. Superbe Tudor Black Bay Burgundy ! Vendeur de confiance."
 
 vendre:
+  image: /images/site/vendre-fond.jpg
   titre: Vendez votre montre en toute confiance
   intro: Recevez une estimation juste et précise grâce à l’expertise de notre équipe. Contactez-nous par WhatsApp, téléphone, Instagram ou e-mail en nous transmettant les informations suivantes.
   liste:
@@ -64,6 +65,7 @@ vendre:
   conclusion: Nous vous remercions pour votre confiance et nous engageons à vous répondre dans les plus brefs délais.
 
 recherche:
+  image: /images/site/recherche-fond.jpg
   titre: Recherche personnalisée
   intro: Vous recherchez un modèle qui n’est pas actuellement en stock ?
   texte: "Notre équipe met tout en œuvre pour vous le trouver grâce à notre réseau de partenaires de confiance, en France comme à l’international. Envoyez-nous la référence ou le modèle souhaité : nous revenons vers vous rapidement avec une proposition personnalisée."

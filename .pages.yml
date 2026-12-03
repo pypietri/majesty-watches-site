@@ -100,7 +100,7 @@ content:
         label: Page d’accueil
         type: object
         fields:
-          - { name: titre, label: Grand titre, type: string }
+          - { name: titre, label: "Grand titre (le signe | coupe en deux lignes : petite ligne | grande ligne)", type: string }
           - { name: texte, label: Texte d’introduction, type: text }
           - { name: image, label: Grande photo (ordinateur), type: image }
           - { name: image_tablette, label: Photo iPad (format portrait), type: image }
@@ -133,6 +133,7 @@ content:
         type: object
         fields:
           - { name: titre, label: Titre, type: string }
+          - { name: image, label: Photo de fond (en haut de page), type: image }
           - { name: intro, label: Introduction, type: text }
           - { name: liste, label: Informations à fournir, type: string, list: true }
           - { name: conclusion, label: Conclusion, type: text }
@@ -141,6 +142,7 @@ content:
         type: object
         fields:
           - { name: titre, label: Titre, type: string }
+          - { name: image, label: Photo de fond (en haut de page), type: image }
           - { name: intro, label: Accroche, type: string }
           - { name: texte, label: Texte, type: text }
 

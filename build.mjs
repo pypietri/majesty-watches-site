@@ -141,7 +141,7 @@ const icon = {
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="m5 12.5 4.2 4L19 7"/></svg>',
 };
 
-const logo = `<span class="logo"><img src="/assets/logo-mark.png" alt="" width="34" height="30"><span class="logo-word">Majesty</span></span>`;
+const logo = `<span class="logo"><img src="/assets/logo-mark.png" alt="" width="34" height="30"><span class="logo-word">Majesty<small>Watches</small></span></span>`;
 
 function layout({ title, description, canonical, body, ogImage, jsonld, bodyClass = '' }) {
   const fullTitle = title ? `${title} — Majesty Watches` : 'Majesty Watches — Montres de prestige, achat, vente & recherche';
@@ -231,7 +231,6 @@ function card(m, { eager = false } = {}) {
   <a href="/montres/${m.slug}/" class="card-a">
     <div class="card-img">
       ${img(a, { sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw', alt: m.nom, cls: 'i1', eager, w: 480 })}
-      ${b ? img(b, { sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw', alt: '', cls: 'i2', w: 480 }) : ''}
       ${badge(m)}
       <span class="card-price">${esc(priceLabel(m))}</span>
     </div>
@@ -305,6 +304,11 @@ async function detour(src, S = 800) {
   return url;
 }
 
+function heroTitre(t) {
+  const [l1, l2] = String(t || '').split('|').map(x => x.trim());
+  return l2 ? `<span class="t1">${esc(l1)}</span><span class="t2">${esc(l2)}</span>` : `<span class="t2">${esc(l1)}</span>`;
+}
+
 function heroPicture(A) {
   const src = (f, mq) => { const o = imgMap.get(f); return o ? `<source media="${mq}" srcset="${o.srcset.join(', ')}" sizes="100vw">` : ''; };
   return `<picture>${src(A.image_mobile, '(max-width: 640px)')}${src(A.image_tablette, '(max-width: 1100px)')}${img(A.image, { sizes: '100vw', alt: 'Montre de prestige — Majesty Watches', eager: true, w: 1600 })}</picture>`;
@@ -330,7 +334,7 @@ function pageHome() {
   <div class="hero-bg">${heroPicture(A)}</div>
   <div class="wrap">
     <div class="hero-tx">
-      <h1 class="display" data-reveal>${esc(A.titre)}</h1>
+      <h1 class="display hero-t" data-reveal>${heroTitre(A.titre)}</h1>
       <p class="lead" data-reveal>${esc(A.texte)}</p>
       <div class="hero-btns" data-reveal>
         <a class="btn" href="/montres/">Découvrez notre collection ${icon.arrow}</a>
@@ -376,7 +380,7 @@ function pageHome() {
       ${marques.map(b => { const ms = montres.filter(m => m.marque === b); const ph = ms.find(m => m.photos[0])?.photos[0]; return `<a class="maison" href="/montres/?marque=${encodeURIComponent(b)}" data-reveal>
         ${logoMarque(b) ? `<span class="maison-logo" role="img" aria-label="${esc(b)}" style="--logo:url('${logoMarque(b)}')"></span>` : `<span class="maison-n">${esc(b)}</span>`}
         <span class="maison-c">${ms.length} pièce${ms.length > 1 ? 's' : ''} ${icon.arrow}</span>
-        ${ph ? img(ph, { sizes: '30vw', alt: '', cls: 'maison-img', w: 480 }) : ''}
+        ${ph && detMap.get(ph) ? `<img class="maison-img" src="${detMap.get(ph)}" alt="" loading="lazy">` : ''}
       </a>`; }).join('')}
     </div>
   </div>
@@ -523,7 +527,7 @@ ${similaires.length ? `<section class="sec">
     <div class="grid">${similaires.map(x => card(x)).join('')}</div>
   </div>
 </section>` : ''}
-<div class="lb" data-lb hidden><button class="lb-x" aria-label="Fermer" data-lb-x>×</button><img alt=""></div>`;
+<div class="lb" data-lb hidden role="dialog" aria-label="Photos"><button class="lb-x" aria-label="Fermer" data-lb-x>×</button>${photos.length > 1 ? `<button class="lb-nav lb-prev" data-lb-prev aria-label="Photo précédente">${icon.arrow}</button><button class="lb-nav lb-next" data-lb-next aria-label="Photo suivante">${icon.arrow}</button><span class="lb-count" data-lb-count></span>` : ''}<div class="lb-stage" data-lb-stage><img alt=""></div></div>`;
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Product', name: m.nom, brand: { '@type': 'Brand', name: m.marque }, sku: m.reference || undefined,
     image: photos.slice(0, 3).map(p => SITE_URL + imgMap.get(p).url[1600]),
@@ -535,9 +539,11 @@ ${similaires.length ? `<section class="sec">
   writePage(`/montres/${m.slug}/`, layout({ title: m.nom, description: desc, canonical: `/montres/${m.slug}/`, body, jsonld, ogImage: photos[0] ? imgMap.get(photos[0]).url[900] : null, bodyClass: 'pdp-page' }));
 }
 
-function pageText(urlPath, { eyebrow, title, html, description, aside = '' }) {
+function pageText(urlPath, { eyebrow, title, html, description, aside = '', fond = '' }) {
+  const o = fond && imgMap.get(fond);
   const body = `
-<section class="page-hd">
+<section class="page-hd${o ? ' page-hd-img' : ''}">
+  ${o ? `<div class="page-hd-bg"><img src="${o.url[1600]}" srcset="${o.srcset.join(', ')}" sizes="100vw" alt=""></div>` : ''}
   <div class="wrap"><p class="eyebrow">${esc(eyebrow)}</p><h1 class="display-s">${esc(title)}</h1></div>
 </section>
 <section class="sec sec-tight">
@@ -563,13 +569,13 @@ function contactAside(msg) {
 function pagesStatic() {
   const V = site.vendre;
   pageText('/vendre/', {
-    eyebrow: 'Vendre', title: V.titre, description: V.intro,
+    eyebrow: 'Vendre', title: V.titre, description: V.intro, fond: V.image,
     html: `<p class="lead">${esc(V.intro)}</p><ol class="steps">${(V.liste || []).map(l => `<li>${esc(l)}</li>`).join('')}</ol><p>${esc(V.conclusion)}</p>`,
     aside: contactAside('Bonjour Majesty Watches, je souhaite faire estimer ma montre : '),
   });
   const R = site.recherche;
   pageText('/recherche/', {
-    eyebrow: 'Recherche personnalisée', title: R.titre, description: R.intro,
+    eyebrow: 'Recherche personnalisée', title: R.titre, description: R.intro, fond: R.image,
     html: `<p class="lead">${esc(R.intro)}</p><p>${esc(R.texte)}</p>`,
     aside: contactAside('Bonjour Majesty Watches, je recherche le modèle suivant : '),
   });
@@ -635,6 +641,7 @@ function copyAssets() {
   fs.mkdirSync(path.join(to, 'fonts'), { recursive: true });
   for (const f of ['site.css', 'site.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(to, f));
   fs.copyFileSync(path.join(ROOT, 'node_modules/@fontsource-variable/kumbh-sans/files/kumbh-sans-latin-wght-normal.woff2'), path.join(to, 'fonts/kumbh.woff2'));
+  fs.copyFileSync(path.join(ROOT, 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-italic.woff2'), path.join(to, 'fonts/cormorant-italic.woff2'));
   // Fichiers statiques du dossier public (logo, favicon…), hors photos des montres (traitées en webp)
   const pub = path.join(ROOT, 'public/assets');
   if (fs.existsSync(pub)) fs.cpSync(pub, to, { recursive: true });
@@ -647,6 +654,8 @@ let done = 0;
 const queue = [...toProcess].filter(Boolean);
 await processImage(site.accueil.image, [1280, 1920, 2560, 3200]);
 await processImage(site.accueil.image_mobile, [640, 960, 1350]);
+if (site.vendre?.image) await processImage(site.vendre.image, [900, 1600, 2400]);
+if (site.recherche?.image) await processImage(site.recherche.image, [900, 1600, 2400]);
 await processImage(site.accueil.image_tablette, [900, 1400, 1800]);
 await Promise.all(Array.from({ length: 4 }, async () => {
   while (queue.length) { const s = queue.shift(); try { await processImage(s); } catch (e) { console.warn('Image ignorée', s, e.message); imgMap.set(s, null); } done++; }
@@ -665,7 +674,14 @@ async function buildLogos() {
         const m = Math.min(data[i], data[i + 1], data[i + 2]);
         out[j] = out[j + 1] = out[j + 2] = 0; out[j + 3] = Math.min(255, Math.max(0, (255 - m) * 3 - 20));
       }
-      await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(DIST, 'assets/marques', f.replace('.svg', '.png')));
+      let H = info.height;
+      // AP : on retire la signature « Le maître de l'horlogerie depuis 1875 » (ancien logo) → dernier bloc de lignes
+      if (f.startsWith('audemars-piguet')) {
+        const rows = []; for (let y = 0; y < H; y++) { let on = false; for (let x = 0; x < info.width; x++) if (out[(y * info.width + x) * 4 + 3] > 40) { on = true; break; } rows.push(on); }
+        const blocks = []; let st = -1; rows.forEach((on, y) => { if (on && st < 0) st = y; if (!on && st >= 0) { blocks.push([st, y]); st = -1; } }); if (st >= 0) blocks.push([st, H]);
+        if (blocks.length >= 3) H = blocks[blocks.length - 2][1];
+      }
+      await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).extract({ left: 0, top: 0, width: info.width, height: H }).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 5 }).png({ compressionLevel: 9 }).toFile(path.join(DIST, 'assets/marques', f.replace('.svg', '.png')));
     } catch (e) { console.warn('Logo ignoré', f, e.message); }
   }
 }
