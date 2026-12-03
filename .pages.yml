@@ -1,150 +1,169 @@
 # Back-office Majesty Watches (Pages CMS — https://app.pagescms.org)
+# Pensé pour être utilisé sans formation : une rubrique par chose à modifier,
+# les champs importants en premier, des exemples sous chaque champ.
 media:
   input: public/images
   output: /images
 
 content:
+  # ——— 1. Les montres : la rubrique utilisée au quotidien ———
   - name: montres
-    label: Montres
+    label: ⌚ Mes montres
+    description: Ajoutez une montre avec le bouton « + », ou cliquez sur une montre pour la modifier. Le site se met à jour tout seul en 1 à 2 minutes après « Enregistrer ».
     type: collection
     path: content/montres
     filename: "{primary}.md"
     view:
-      fields: [photos, titre, prix, statut, publie]
+      fields: [photos, titre, prix, statut]
       primary: titre
-      sort: [date, titre]
+      search: [titre, reference, marque]
+      sort: [date, titre, prix]
       default:
         sort: date
         order: desc
     fields:
+      - name: photos
+        label: Photos
+        description: Glissez vos photos ici. La première est la photo principale (idéalement sur fond blanc, elle apparaît alors aussi en grand sur l’accueil).
+        type: image
+        list: true
       - name: titre
         label: Nom de la montre
         description: "Ex. : Rolex Submariner Date - 41 mm - 2021"
         type: string
         required: true
       - name: marque
-        label: Maison
+        label: Marque
         type: select
         options:
           values: [Rolex, Audemars Piguet, Patek Philippe, Cartier, Vacheron Constantin, Tudor, Omega, Richard Mille, Hublot, IWC, Breitling, Panerai, Autre]
         default: Rolex
-      - name: reference
-        label: Référence
-        description: "Ex. : 126610LN"
-        type: string
       - name: prix
         label: Prix
-        description: "Ex. : 12 900 € — laisser vide pour « Prix sur demande »"
+        description: "Tapez juste le chiffre, ex. : 12900 (le site affiche « 12 900 € »). Laissez vide pour « Prix sur demande »."
         type: string
       - name: statut
         label: Statut
+        description: « Vendue » retire automatiquement la montre de l’accueil.
         type: select
         options:
           values: [Disponible, Réservée, En arrivage, Vendue]
         default: Disponible
-      - name: photos
-        label: Photos
-        description: La première photo est celle affichée dans la collection (idéalement sur fond blanc).
-        type: image
-        list: true
+      - name: reference
+        label: Référence
+        description: "Ex. : 126610LN"
+        type: string
+      - name: annee
+        label: Année
+        description: "Ex. : 2021"
+        type: string
+      - name: boitier
+        label: Taille du boîtier
+        description: "Ex. : 41 mm"
+        type: string
+      - name: etat
+        label: État
+        description: "Ex. : Excellent, Comme neuve, Neuve jamais portée"
+        type: string
+      - name: contenu
+        label: Contenu (set)
+        description: "Ex. : Boîte et papiers, Full set, Montre seule"
+        type: string
+      - name: garantie
+        label: Garantie
+        description: "Ex. : Garantie Rolex jusqu’en 2029"
+        type: string
+      - name: infos
+        label: Autres informations (facultatif)
+        description: Une information par ligne.
+        type: text
       - name: nouveaute
-        label: Afficher dans le carrousel « Nouvel arrivage » (accueil)
+        label: Mettre en avant sur l’accueil (« Nouvel arrivage »)
         type: boolean
         default: true
       - name: publie
-        label: Visible sur le site
+        label: Afficher sur le site
+        description: Décochez pour cacher la montre sans la supprimer.
         type: boolean
         default: true
       - name: date
         label: Date d’ajout
-        description: Les montres les plus récentes apparaissent en premier.
+        description: Facultatif. Les montres les plus récentes apparaissent en premier (vide = aujourd’hui).
         type: date
-      - name: boitier
-        label: Boîtier
-        description: "Ex. : 41 mm"
-        type: string
-      - name: annee
-        label: Année
-        type: string
-      - name: etat
-        label: État
-        description: "Ex. : Excellent, Comme neuve, Neuve — jamais portée"
-        type: string
-      - name: contenu
-        label: Contenu (set)
-        description: "Ex. : Boîte, carte de garantie, livrets"
-        type: string
-      - name: garantie
-        label: Garantie
-        description: "Ex. : Garantie manufacture jusqu’en 2029"
-        type: string
-      - name: infos
-        label: Autres informations
-        description: Une information par ligne.
-        type: text
 
-  - name: site
-    label: Textes du site
+  # ——— 2. Les pages du site : on y touche rarement ———
+  - name: accueil
+    label: 🏠 Page d’accueil
     type: file
-    path: content/site.yml
+    path: content/pages/accueil.yml
     fields:
-      - name: contact
-        label: Coordonnées
-        type: object
-        fields:
-          - { name: telephone, label: Téléphone / WhatsApp, type: string }
-          - { name: email, label: E-mail, type: string }
-          - { name: instagram, label: Compte Instagram (sans @), type: string }
-          - { name: ville, label: Ville, type: string }
-      - name: accueil
-        label: Page d’accueil
-        type: object
-        fields:
-          - { name: titre, label: "Grand titre (le signe | coupe en deux lignes : petite ligne | grande ligne)", type: string }
-          - { name: texte, label: Texte d’introduction, type: text }
-          - { name: image, label: Grande photo (ordinateur), type: image }
-          - { name: image_tablette, label: Photo iPad (format portrait), type: image }
-          - { name: image_mobile, label: Photo iPhone (format portrait), type: image }
-          - { name: montres_tournantes, label: Montres qui défilent (section Vendre), type: image, list: true }
-      - name: google
-        label: Fiche Google
-        type: object
-        fields:
-          - { name: note, label: "Note Google (ex. : 5,0)", type: string }
-          - { name: nombre, label: Nombre d’avis, type: string }
-          - { name: lien, label: Lien vers la fiche Google, type: string }
+      - { name: titre_petit, label: Petite ligne du titre, description: "Ex. : Trouvez la montre", type: string }
+      - { name: titre_grand, label: Grande ligne du titre, description: "Ex. : qui vous correspond", type: string }
+      - { name: texte, label: Texte de présentation, type: text }
+      - { name: photo_ordinateur, label: Grande photo (ordinateur), description: Format paysage, très bonne qualité., type: image }
+      - { name: photo_ipad, label: Grande photo (iPad), description: "Facultatif : format portrait.", type: image }
+      - { name: photo_iphone, label: Grande photo (iPhone), description: "Facultatif : format portrait.", type: image }
       - name: engagements
-        label: Engagements (4 points)
+        label: Les 4 engagements (bandeau bleu)
         type: object
         list: true
         fields:
           - { name: titre, label: Titre, type: string }
           - { name: texte, label: Texte, type: string }
+      - { name: montres_tournantes, label: Montres détourées en plus (section Vendre / Rechercher), description: "Facultatif : photos sur fond transparent (PNG). Les montres du stock sur fond blanc s’y ajoutent automatiquement.", type: image, list: true }
+
+  - name: avis
+    label: ⭐ Avis Google
+    type: file
+    path: content/pages/avis.yml
+    fields:
+      - name: google
+        label: Fiche Google
+        type: object
+        fields:
+          - { name: note, label: "Note (ex. : 5,0)", type: string }
+          - { name: nombre, label: "Nombre d’avis (ex. : 145)", type: string }
+          - { name: lien, label: Lien vers la fiche Google, type: string }
       - name: temoignages
-        label: Avis clients
+        label: Avis affichés sur l’accueil
+        description: Copiez-collez vos meilleurs avis Google.
         type: object
         list: true
         fields:
-          - { name: nom, label: Prénom, type: string }
+          - { name: nom, label: Prénom et initiale, description: "Ex. : Thomas D.", type: string }
           - { name: texte, label: Avis, type: text }
-          - { name: etoiles, label: Étoiles (1 à 5), type: number }
-      - name: vendre
-        label: Page « Vendre »
-        type: object
-        fields:
-          - { name: titre, label: Titre, type: string }
-          - { name: image, label: Photo de fond (en haut de page), type: image }
-          - { name: intro, label: Introduction, type: text }
-          - { name: liste, label: Informations à fournir, type: string, list: true }
-          - { name: conclusion, label: Conclusion, type: text }
-      - name: recherche
-        label: Page « Recherche personnalisée »
-        type: object
-        fields:
-          - { name: titre, label: Titre, type: string }
-          - { name: image, label: Photo de fond (en haut de page), type: image }
-          - { name: intro, label: Accroche, type: string }
-          - { name: texte, label: Texte, type: text }
+          - { name: etoiles, label: Étoiles (1 à 5), type: number, default: 5 }
+
+  - name: vendre
+    label: 💼 Page Vendre
+    type: file
+    path: content/pages/vendre.yml
+    fields:
+      - { name: titre, label: Titre, type: string }
+      - { name: image, label: Photo en haut de page, type: image }
+      - { name: intro, label: Introduction, type: text }
+      - { name: liste, label: Informations à fournir, description: Une ligne par information., type: string, list: true }
+      - { name: conclusion, label: Conclusion, type: text }
+
+  - name: recherche
+    label: 🔎 Page Recherche
+    type: file
+    path: content/pages/recherche.yml
+    fields:
+      - { name: titre, label: Titre, type: string }
+      - { name: image, label: Photo en haut de page, type: image }
+      - { name: intro, label: Accroche, type: string }
+      - { name: texte, label: Texte, type: text }
+
+  - name: coordonnees
+    label: 📞 Coordonnées
+    type: file
+    path: content/pages/coordonnees.yml
+    fields:
+      - { name: telephone, label: Téléphone / WhatsApp, description: "Ex. : +33 6 76 91 12 96", type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: instagram, label: Compte Instagram (sans @), type: string }
+      - { name: ville, label: Ville, type: string }
 
   - name: mentions
     label: Mentions légales

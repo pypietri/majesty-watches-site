@@ -1,0 +1,22 @@
+# Page d’accueil
+titre_petit: Trouvez la montre
+titre_grand: qui vous correspond
+texte: Des pièces uniques, sélectionnées avec soin. Pour le plaisir d’offrir, de collectionner, ou tout simplement de porter une montre qui a du caractère.
+photo_ordinateur: /images/site/hero-large.jpg
+photo_ipad: /images/site/hero-tablette.jpg
+photo_iphone: /images/site/hero-mobile.jpg
+engagements:
+- titre: Montres authentiques
+  texte: Chaque montre est expertisée et certifiée authentique.
+- titre: Achat · Vente · Échange
+  texte: Achetez, vendez ou échangez votre montre en toute simplicité.
+- titre: Livraison sécurisée
+  texte: Transport assuré et sécurisé jusqu’à votre domicile.
+- titre: Paiement sécurisé
+  texte: Des solutions de paiement sécurisées.
+montres_tournantes:
+- /images/site/tourne-1.png
+- /images/site/tourne-2.png
+- /images/site/tourne-3.png
+- /images/site/tourne-4.png
+- /images/site/tourne-5.png

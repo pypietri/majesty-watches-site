@@ -17,7 +17,21 @@ fs.mkdirSync(DIST, { recursive: true });
 fs.mkdirSync(CACHE, { recursive: true });
 
 // ---------- Contenu ----------
-const site = yaml.load(fs.readFileSync(path.join(ROOT, 'content/site.yml'), 'utf8'));
+// Contenus du back-office : un fichier par rubrique (content/pages/*.yml)
+const lire = f => yaml.load(fs.readFileSync(path.join(ROOT, 'content/pages', f), 'utf8')) || {};
+const P = { accueil: lire('accueil.yml'), avis: lire('avis.yml'), vendre: lire('vendre.yml'), recherche: lire('recherche.yml'), contact: lire('coordonnees.yml') };
+const site = {
+  contact: P.contact,
+  google: P.avis.google || {},
+  temoignages: P.avis.temoignages || [],
+  engagements: P.accueil.engagements || [],
+  accueil: {
+    titre: [P.accueil.titre_petit, P.accueil.titre_grand].filter(Boolean).join('|'),
+    texte: P.accueil.texte, image: P.accueil.photo_ordinateur, image_tablette: P.accueil.photo_ipad || P.accueil.photo_ordinateur,
+    image_mobile: P.accueil.photo_iphone || P.accueil.photo_ordinateur, montres_tournantes: P.accueil.montres_tournantes || [],
+  },
+  vendre: P.vendre, recherche: P.recherche,
+};
 const C = site.contact || {};
 const G = site.google || {};
 const phoneDigits = (C.telephone || '').replace(/[^\d+]/g, '');
@@ -27,6 +41,11 @@ const wa = (msg) => `https://wa.me/${waNumber}${msg ? '?text=' + encodeURICompon
 const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const priceNum = (p = '') => { const n = parseInt(String(p).replace(/[^\d]/g, ''), 10); return Number.isFinite(n) ? n : null; };
+function formatPrix(v) {
+  const t = String(v ?? "").trim();
+  if (/^[\d\s.]+$/.test(t) && /\d/.test(t)) return Number(t.replace(/\D/g, "")).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ") + " €";
+  return t;
+}
 
 function readMontres() {
   const dir = path.join(ROOT, 'content/montres');
@@ -69,12 +88,12 @@ function readMontres() {
     return {
       slug, titre, nom, marque, modele, court, detail, discontinued,
       reference: String(fm.reference || '').trim(),
-      prix: String(fm.prix || '').trim(),
+      prix: formatPrix(fm.prix),
       prixNum: priceNum(fm.prix),
       statut: fm.statut || 'Disponible',
       nouveaute: !!fm.nouveaute,
       publie: fm.publie !== false,
-      date: String(fm.date || '2000-01-01'),
+      date: String(fm.date || new Date().toISOString().slice(0, 10)),
       photos: (fm.photos || []).filter(Boolean),
       specs, notes, bodyHtml: marked.parse(body || ''),
     };
