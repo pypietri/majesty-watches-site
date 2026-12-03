@@ -475,3 +475,13 @@ a.g-score:hover { border-color: var(--navy); }
 .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font: 600 10.5px/1 var(--font); letter-spacing: .22em; color: var(--muted); }
 .gal-slide img { transition: transform .5s var(--ease); }
 @media (hover: hover) { .gal-slide:hover img { transform: scale(1.04); } }
+.contact-card .btn { white-space: normal; height: auto; min-height: 54px; padding-top: 14px; padding-bottom: 14px; overflow-wrap: anywhere; text-align: left; }
+@media (max-width: 640px) {
+  .contact-card { padding: 28px 20px; }
+  .page-hd-img { display: block; min-height: 0; padding-top: 0; }
+  .page-hd-img .page-hd-bg { position: relative; height: 240px; }
+  .page-hd-img::after { display: none; }
+  .page-hd-img .wrap { padding-top: 34px; }
+  .maison-img { width: 46% !important; right: 2%; bottom: 4%; }
+}
+.maison-img { width: 40%; }
