@@ -8,7 +8,7 @@ statut: Disponible
 reference: 116519LN
 annee: "2022"
 boitier: 40 mm
-etat: Comme neuf
+etat: Comme neuve
 contenu: "Complet : Boîte, carte & accessoires"
 garantie: MAJESTY WATCHES - 12 mois
 nouveaute: true
