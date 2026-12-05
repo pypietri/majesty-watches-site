@@ -14,8 +14,8 @@ reference: "16610"
 annee: 1994 — Série S
 boitier: 40 mm
 etat: Très bon
-contenu: Boîte, papiers, livrets & tags
-garantie: Garantie
+contenu: "Complet : Boîte, papiers & accessoires"
+garantie: MAJESTY WATCHES - 12 mois
 nouveaute: false
 publie: true
 date: 2026-11-08
