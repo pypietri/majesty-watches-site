@@ -1,12 +1,4 @@
 ---
-titre: Rolex Submariner - 40 mm - 1967 [Discontinued]
-marque: Rolex
-reference: '5513'
-prix: 10 900 €
-statut: Disponible
-nouveaute: true
-publie: true
-date: '2026-11-06'
 photos:
   - /images/montres/rolex-submariner---40-mm---1967-1.jpg
   - /images/montres/rolex-submariner---40-mm---1967-2.jpg
@@ -14,11 +6,17 @@ photos:
   - /images/montres/rolex-submariner---40-mm---1967-4.jpg
   - /images/montres/rolex-submariner---40-mm---1967-5.jpg
   - /images/montres/rolex-submariner---40-mm---1967-6.jpg
+titre: Rolex Submariner - 40 mm - 1967 [Discontinued]
+marque: Rolex
+prix: 10 500 €
+statut: Disponible
+reference: "5513"
+annee: "1967"
 boitier: 40 mm
-annee: '1967'
 etat: Très bon
-infos: |-
-  Bracelet : 93150 — bracelet tardif (dans le cadre d’un service) - Code clasp : V5
-  Vendue avec boîte, papiers de service Rolex et deux factures de services Rolex
-  Révisée complètement et garantie 24 mois.
+contenu: Boîte, papiers de service Rolex & deux factures de services Rolex
+garantie: MAJESTY WATCHES - 24 mois
+nouveaute: false
+publie: true
+date: 2026-11-06
 ---
