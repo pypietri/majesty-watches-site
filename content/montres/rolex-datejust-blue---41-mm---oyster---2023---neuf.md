@@ -8,7 +8,7 @@ photos:
   - /images/montres/rolex-datejust-blue---41-mm---oyster---2023---neuf-6.jpg
 titre: Rolex Datejust Blue - 41 mm - Oyster - 2023 - New
 marque: Rolex
-prix: 9 500 €
+prix: 9 300 €
 statut: Disponible
 reference: "126300"
 annee: "2023"
