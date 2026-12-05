@@ -14,7 +14,7 @@ reference: 26230ST
 annee: "2025"
 boitier: 41 mm
 etat: Neuf
-contenu: Complet
+contenu: "Complet : Boites & papiers"
 garantie: Manufacture
 nouveaute: true
 publie: true
