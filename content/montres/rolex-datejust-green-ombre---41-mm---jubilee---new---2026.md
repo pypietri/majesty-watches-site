@@ -13,7 +13,7 @@ statut: Disponible
 reference: "126334"
 annee: 06/2026
 boitier: 41 mm
-etat: Neuf — Jamais porté
+etat: Neuve — Jamais portée
 contenu: "Complet : Boîte, carte & accessoires"
 garantie: Manufacture
 nouveaute: true
