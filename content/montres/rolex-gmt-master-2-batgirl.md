@@ -9,8 +9,8 @@ reference: 126710BLNR
 annee: "2025"
 boitier: 40 mm
 etat: Neuve
-contenu: Boîte, carte de garantie, livrets
-garantie: Garantie
+contenu: "Complet : Boîte, carte & accessoires"
+garantie: Manufacture
 nouveaute: false
 publie: true
 date: 2026-11-14
