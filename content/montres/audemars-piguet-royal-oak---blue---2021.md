@@ -14,7 +14,7 @@ reference: 15500ST
 annee: "2021"
 boitier: 41 mm
 etat: Très bon — Jamais polie
-contenu: Complet
+contenu: "Complet : Boites & papiers"
 garantie: MAJESTY WATCHES - 12 mois
 nouveaute: true
 publie: true
