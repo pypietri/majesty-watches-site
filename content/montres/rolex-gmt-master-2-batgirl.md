@@ -8,7 +8,7 @@ statut: Disponible
 reference: 126710BLNR
 annee: "2025"
 boitier: 40 mm
-etat: Neuve
+etat: Neuf - Jamais porté
 contenu: "Complet : Boîte, carte & accessoires"
 garantie: Manufacture
 nouveaute: false
