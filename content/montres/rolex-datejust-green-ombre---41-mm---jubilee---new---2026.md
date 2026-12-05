@@ -13,9 +13,9 @@ statut: Disponible
 reference: "126334"
 annee: 06/2026
 boitier: 41 mm
-etat: Neuve — Jamais portée
-contenu: Boîte, carte de garantie, livrets
-garantie: Garantie manufacture jusqu'en 2031
+etat: Neuf — Jamais porté
+contenu: "Complet : Boîte, carte & accessoires"
+garantie: Manufacture
 nouveaute: true
 publie: true
 date: 2026-11-04
