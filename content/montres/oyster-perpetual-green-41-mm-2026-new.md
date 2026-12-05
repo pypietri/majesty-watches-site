@@ -1,6 +1,6 @@
 ---
 photos:
-  - /images/m126334-0034.jpeg
+  - /images/m126334-0034-1.jpeg
 titre: Oyster Perpetual - Green - 41 mm - 2026 - New
 marque: Rolex
 prix: 8 900 €
