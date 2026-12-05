@@ -13,7 +13,7 @@ statut: Disponible
 reference: "126300"
 annee: "2023"
 boitier: 41 mm
-etat: Neuf
+etat: Neuve
 contenu: "Complet : Boîte, carte et accessoires"
 garantie: Manufacture
 nouveaute: false
