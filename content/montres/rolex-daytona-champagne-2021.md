@@ -3,7 +3,7 @@ photos:
   - /images/1.jpeg
 titre: Rolex Daytona - Champagne - 2021
 marque: Rolex
-prix: 18 900 €
+prix: 19 000 €
 statut: Disponible
 reference: "116503"
 annee: "2021"
