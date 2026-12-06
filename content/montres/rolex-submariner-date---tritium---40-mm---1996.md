@@ -1,6 +1,6 @@
 ---
 photos:
-  - /images/m126334-0034.jpeg
+  - /images/16610.jpeg
   - /images/montres/rolex-submariner-date---tritium---40-mm---1996-1.jpg
   - /images/montres/rolex-submariner-date---tritium---40-mm---1996-2.jpg
   - /images/montres/rolex-submariner-date---tritium---40-mm---1996-3.jpg
@@ -8,7 +8,7 @@ photos:
   - /images/montres/rolex-submariner-date---tritium---40-mm---1996-5.jpg
 titre: Rolex Submariner Date 'Swiss T-25' - 40 mm - 1994 [Discontinued]
 marque: Rolex
-prix: 9 600 €
+prix: 9 990 €
 statut: Disponible
 reference: "16610"
 annee: 1994 — Série S
