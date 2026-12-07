@@ -11,8 +11,8 @@ for (const [src, out, h] of [['/tmp/mk/ap16202.jpg', 'public/images/site/vendre-
   const w = await sharp(await cut(src)).resize({ height: h }).png().toBuffer();
   const m = await sharp(w).metadata();
   const shadow = await sharp(w).ensureAlpha().modulate({ brightness: 0 }).linear(1, 0).blur(28).composite([{ input: Buffer.from([0,0,0,60]), raw: { width: 1, height: 1, channels: 4 }, tile: true, blend: 'dest-in' }]).png().toBuffer();
-  const cx = 1180, top = Math.round((900 - h) / 2);
-  await sharp({ create: { width: 1600, height: 900, channels: 3, background: '#F2F2F0' } })
+  const cx = 520, top = Math.round((900 - h) / 2);
+  await sharp({ create: { width: 1000, height: 900, channels: 3, background: '#F2F2F0' } })
     .composite([{ input: shadow, left: cx - Math.round(m.width/2) + 18, top: top + 30 }, { input: w, left: cx - Math.round(m.width/2), top }])
     .jpeg({ quality: 90 }).toFile(out);
   console.log(out, m.width, m.height);
