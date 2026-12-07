@@ -1,0 +1,19 @@
+name: Photos HD Vendre/Recherche
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p public/images/site
+          curl -sfL -A "Mozilla/5.0" -o public/images/site/ap-16202-hd.png "https://dynamicmedia.audemarspiguet.com/is/image/audemarspiguet/watch-668?fmt=png-alpha&dpr=off"
+          curl -sfL -A "Mozilla/5.0" -o public/images/site/pp-5712-hd.jpg "https://static.patek.com/images/articles/gallery/2200/5712_1A_001_1.jpg"
+          ls -la public/images/site/*-hd.*
+          git config user.name "majesty-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/images/site/*-hd.*
+          git commit -m "Photos HD AP 16202 / PP 5712"
+          git push
