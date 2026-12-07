@@ -122,16 +122,13 @@ h1, h2, h3, p { margin: 0; }
 /* ——— Maisons ——— */
 .maisons { padding: clamp(72px, 9vw, 130px) 0; background: var(--mist); }
 .maisons-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.maison { position: relative; overflow: hidden; min-height: 230px; padding: 30px 30px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; color: var(--navy); background: #fff; isolation: isolate; transition: color .5s var(--ease); }
+.maison { position: relative; overflow: hidden; min-height: 230px; padding: 30px 30px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; color: var(--navy); background: #fff; isolation: isolate; transition: color .5s var(--ease); }
 .maison::before { content: ""; position: absolute; inset: 0; background: var(--navy); transform: translateY(101%); transition: transform .7s var(--ease); z-index: -1; }
 .maison:hover { color: #fff; }
 .maison:hover::before { transform: none; }
 .maison-n { font: 200 clamp(26px, 2.6vw, 40px)/1.05 var(--font); text-transform: uppercase; letter-spacing: .02em; max-width: 10ch; position: relative; z-index: 1; }
-.maison-logo { display: block; position: relative; z-index: 1; width: min(62%, 230px); height: clamp(52px, 6vw, 84px); background: currentColor; -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
-.maison-c { display: inline-flex; align-items: center; gap: 10px; font: 600 10.5px/1 var(--font); letter-spacing: .22em; text-transform: uppercase; position: relative; z-index: 1; }
-.maison-img { position: absolute; right: 4%; bottom: 6%; width: 34%; height: auto; aspect-ratio: 1; object-fit: contain; transition: transform .9s var(--ease), filter .5s; z-index: 0; }
-.maison:hover .maison-img { transform: scale(1.06); filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .35)); }
-
+.maison-logo { display: block; position: relative; z-index: 1; width: min(58%, 210px); height: clamp(54px, 5vw, 76px); background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.maison-c { position: absolute; left: 0; right: 0; bottom: 22px; justify-content: center; display: inline-flex; align-items: center; gap: 10px; font: 600 10.5px/1 var(--font); letter-spacing: .22em; text-transform: uppercase; z-index: 1; }
 /* ——— Engagements ——— */
 .trust { padding: 0; background: var(--deep); color: #fff; }
 .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
@@ -361,9 +358,10 @@ a.g-score:hover { border-color: var(--navy); }
 @media (max-width: 640px) {
   body { font-size: 14.5px; }
   .ring-btn { width: 46px; height: 46px; }
-  .maison-logo { width: 78%; height: 40px; }
+  .maison-logo { width: 70%; height: 46px; }
   .maisons-grid { grid-template-columns: 1fr 1fr; }
-  .maison { min-height: 170px; padding: 20px 18px; }
+  .maison { min-height: 150px; padding: 18px 14px 34px; }
+  .maison-c { bottom: 14px; font-size: 9.5px; letter-spacing: .18em; }
   .maison-n { font-size: 22px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 34px 10px; }
   .card-name { font-size: 13px; }
@@ -445,9 +443,9 @@ a.g-score:hover { border-color: var(--navy); }
 /* Accroche de l'accueil : petite ligne espacée + grande ligne en italique fin */
 .hero-t { text-transform: none; }
 .hero-t .t1 { display: block; font: 400 clamp(12px, 1.05vw, 15px)/1.4 var(--font); letter-spacing: .44em; text-transform: uppercase; margin-bottom: clamp(14px, 1.6vw, 22px); }
-.hero-t .t2 { display: block; font: italic 300 clamp(50px, 6.2vw, 104px)/.98 "Cormorant", Georgia, serif; letter-spacing: -.01em; }
-@media (max-width: 1100px) { .hero .display.hero-t { font-size: inherit; max-width: none; } .hero-t .t2 { font-size: clamp(46px, 8.4vw, 80px); max-width: 9em; } }
-@media (max-width: 640px) { .hero-t .t1 { font-size: 11px; letter-spacing: .36em; } .hero-t .t2 { font-size: clamp(42px, 12.4vw, 54px); max-width: 6.5em; } }
+.hero-t .t2 { display: block; font: 400 clamp(38px, 4.6vw, 76px)/1.02 var(--font); text-transform: uppercase; letter-spacing: .02em; }
+@media (max-width: 1100px) { .hero .display.hero-t { font-size: inherit; max-width: none; } .hero-t .t2 { font-size: clamp(36px, 6.4vw, 60px); max-width: 9em; } }
+@media (max-width: 640px) { .hero-t .t1 { font-size: 11px; letter-spacing: .36em; } .hero-t .t2 { font-size: clamp(30px, 9vw, 38px); max-width: 7em; } }
 
 /* Vendre / Recherche : photo de fond en tête de page */
 .page-hd-img { position: relative; overflow: hidden; min-height: clamp(380px, 52vh, 560px); display: flex; align-items: center; background: #F2F2F0; }
@@ -482,9 +480,7 @@ a.g-score:hover { border-color: var(--navy); }
   .page-hd-img .page-hd-bg { position: relative; height: 240px; }
   .page-hd-img::after { display: none; }
   .page-hd-img .wrap { padding-top: 34px; }
-  .maison-img { width: 46% !important; right: 2%; bottom: 4%; }
 }
-.maison-img { width: 40%; }
 .form-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .form-note { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
 .hp { display: none; }

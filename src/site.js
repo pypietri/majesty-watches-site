@@ -151,6 +151,7 @@
     const doSort = () => {
       const v = sort.value;
       const sorted = [...cards].sort((a, b) => {
+        if (v === 'pertinence') return (+a.dataset.i) - (+b.dataset.i);
         if (v === 'date') return b.dataset.date.localeCompare(a.dataset.date);
         const pa = +a.dataset.prix || (v === 'asc' ? 1e12 : -1), pb = +b.dataset.prix || (v === 'asc' ? 1e12 : -1);
         return v === 'asc' ? pa - pb : pb - pa;

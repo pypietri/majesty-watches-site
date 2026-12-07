@@ -81,6 +81,10 @@ content:
         label: Mettre en avant sur l’accueil (« Nouvel arrivage »)
         type: boolean
         default: true
+      - name: ordre
+        label: Ordre d’affichage (facultatif)
+        description: "1 = en premier dans la collection, 2 = juste après… Laissez vide pour classer par date d’ajout."
+        type: number
       - name: publie
         label: Afficher sur le site
         description: Décochez pour cacher la montre sans la supprimer.

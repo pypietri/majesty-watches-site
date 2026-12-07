@@ -92,6 +92,7 @@ function readMontres() {
       prixNum: priceNum(fm.prix),
       statut: fm.statut || 'Disponible',
       nouveaute: !!fm.nouveaute,
+      ordre: Number.isFinite(+fm.ordre) && fm.ordre !== '' && fm.ordre != null ? +fm.ordre : null,
       publie: fm.publie !== false,
       date: String(fm.date || new Date().toISOString().slice(0, 10)),
       photos: (fm.photos || []).filter(Boolean),
@@ -102,7 +103,7 @@ function readMontres() {
 
 const all = readMontres();
 const montres = all.filter(m => m.publie && m.statut !== 'Masquée')
-  .sort((a, b) => (b.date.localeCompare(a.date)) || a.titre.localeCompare(b.titre));
+  .sort((a, b) => ((a.ordre ?? 1e9) - (b.ordre ?? 1e9)) || (b.date.localeCompare(a.date)) || a.titre.localeCompare(b.titre));
 const marques = [...new Set(montres.map(m => m.marque))].sort((a, b) => (a === 'Rolex' ? -1 : b === 'Rolex' ? 1 : a.localeCompare(b)));
 
 // ---------- Images ----------
@@ -246,7 +247,7 @@ function priceLabel(m) {
 }
 function card(m, { eager = false } = {}) {
   const [a, b] = m.photos;
-  return `<article class="card" data-reveal data-marque="${esc(m.marque)}" data-prix="${m.prixNum ?? ''}" data-date="${m.date}" data-q="${esc((m.nom + ' ' + m.reference).toLowerCase())}">
+  return `<article class="card" data-reveal data-marque="${esc(m.marque)}" data-prix="${m.prixNum ?? ''}" data-date="${m.date}" data-i="${montres.indexOf(m)}" data-q="${esc((m.nom + ' ' + m.reference).toLowerCase())}">
   <a href="/montres/${m.slug}/" class="card-a">
     <div class="card-img">
       ${img(a, { sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw', alt: m.nom, cls: 'i1', eager, w: 480 })}
@@ -399,7 +400,6 @@ function pageHome() {
       ${marques.map(b => { const ms = montres.filter(m => m.marque === b); const ph = ms.find(m => m.photos[0])?.photos[0]; return `<a class="maison" href="/montres/?marque=${encodeURIComponent(b)}" data-reveal>
         ${logoMarque(b) ? `<span class="maison-logo" role="img" aria-label="${esc(b)}" style="--logo:url('${logoMarque(b)}')"></span>` : `<span class="maison-n">${esc(b)}</span>`}
         <span class="maison-c">${ms.length} pièce${ms.length > 1 ? 's' : ''} ${icon.arrow}</span>
-        ${ph && detMap.get(ph) ? `<img class="maison-img" src="${detMap.get(ph)}" alt="" loading="lazy">` : ''}
       </a>`; }).join('')}
     </div>
   </div>
@@ -482,6 +482,7 @@ function pageCollection() {
         <label class="search">${icon.search}<input type="search" placeholder="Modèle, référence…" data-search aria-label="Rechercher"></label>
         <label class="sort"><span class="sr">Trier</span>
           <select data-sort>
+            <option value="pertinence">Pertinence</option>
             <option value="date">Arrivages récents</option>
             <option value="asc">Prix croissant</option>
             <option value="desc">Prix décroissant</option>
