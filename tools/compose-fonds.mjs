@@ -10,10 +10,10 @@ async function cut(src) {
 for (const [src, out, h] of [['/tmp/mk/ap16202.jpg', 'public/images/site/vendre-fond.jpg', 760], ['/tmp/mk/pp5712.jpg', 'public/images/site/recherche-fond.jpg', 700]]) {
   const w = await sharp(await cut(src)).resize({ height: h }).png().toBuffer();
   const m = await sharp(w).metadata();
-  const shadow = await sharp(w).ensureAlpha().modulate({ brightness: 0 }).linear(1, 0).blur(28).composite([{ input: Buffer.from([0,0,0,60]), raw: { width: 1, height: 1, channels: 4 }, tile: true, blend: 'dest-in' }]).png().toBuffer();
-  const cx = 520, top = Math.round((900 - h) / 2);
-  await sharp({ create: { width: 1000, height: 900, channels: 3, background: '#F2F2F0' } })
-    .composite([{ input: shadow, left: cx - Math.round(m.width/2) + 18, top: top + 30 }, { input: w, left: cx - Math.round(m.width/2), top }])
+  const shadow = await sharp(await sharp(w).extend({ top: 70, bottom: 70, left: 70, right: 70, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()).ensureAlpha().modulate({ brightness: 0 }).linear(1, 0).blur(28).composite([{ input: Buffer.from([0,0,0,60]), raw: { width: 1, height: 1, channels: 4 }, tile: true, blend: 'dest-in' }]).png().toBuffer();
+  const cx = 520, top = Math.round((1000 - h) / 2) - 20;
+  await sharp({ create: { width: 1000, height: 1000, channels: 3, background: '#F2F2F0' } })
+    .composite([{ input: shadow, left: cx - Math.round(m.width/2) + 18 - 70, top: top + 30 - 70 }, { input: w, left: cx - Math.round(m.width/2), top }])
     .jpeg({ quality: 90 }).toFile(out);
   console.log(out, m.width, m.height);
 }
