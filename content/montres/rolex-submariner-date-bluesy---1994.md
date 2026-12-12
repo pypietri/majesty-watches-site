@@ -1,7 +1,7 @@
 ---
 photos:
   - /images/montres/rolex-submariner-date-bluesy---1994-1.jpg
-titre: Rolex Submariner Date 'Bluesy' - 1994 [Discontinued]
+titre: Rolex Submariner Date 'Ayrton Senna' - 1994 [Discontinued]
 marque: Rolex
 prix: 9 900 €
 statut: Disponible
