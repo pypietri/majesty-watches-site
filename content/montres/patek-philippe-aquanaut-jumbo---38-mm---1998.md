@@ -7,7 +7,7 @@ photos:
   - /images/montres/patek-philippe-aquanaut-jumbo---38-mm---1998-5.jpg
 titre: Patek Philippe Aquanaut 'Jumbo' - 38 mm - 1999 [Discontinued]
 marque: Patek Philippe
-prix: 60 900 €
+prix: 57 900 €
 statut: Disponible
 reference: 5065A
 annee: "1999"
