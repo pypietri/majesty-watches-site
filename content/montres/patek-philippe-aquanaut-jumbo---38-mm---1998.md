@@ -16,6 +16,7 @@ etat: Très bon
 contenu: Boîte, extrait d'archives
 garantie: MAJESTY WATCHES - 24 mois
 nouveaute: true
+ordre: 1
 publie: true
 date: 2026-11-21
 ---
