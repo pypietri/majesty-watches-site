@@ -1,5 +1,13 @@
 ---
-titre: Audemars Piguet Royal Oak - 41 mm - New
+photos:
+  - /images/15400ST.jpeg
+  - /images/IMG_0095.jpg
+  - /images/IMG_0097.jpg
+  - /images/IMG_0098.jpg
+  - /images/IMG_0099-1.jpg
+  - /images/IMG_0100.jpg
+  - /images/IMG_0101.jpg
+titre: Audemars Piguet Royal Oak - White - 41 mm - New
 marque: Audemars Piguet
 prix: EN ARRIVAGE
 statut: Disponible
