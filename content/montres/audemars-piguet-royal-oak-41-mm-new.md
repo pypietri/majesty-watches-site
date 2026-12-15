@@ -19,6 +19,7 @@ contenu: Boîte, papiers & accessoires
 garantie: Manufacture
 infos: Montre révisée par Audemars Piguet en 11/2026.
 nouveaute: true
+ordre: 3
 publie: true
 date: 2026-12-15
 ---
