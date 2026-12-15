@@ -17,6 +17,7 @@ etat: Neuf
 contenu: "Complet : Boîte, carte & accessoires"
 garantie: Manufacture (Cartier Care)
 nouveaute: true
+ordre: 5
 publie: true
 date: 2026-11-23
 ---
