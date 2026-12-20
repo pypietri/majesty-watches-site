@@ -1,6 +1,11 @@
 ---
 photos:
   - /images/126000.jpeg
+  - /images/IMG_0229.jpg
+  - /images/IMG_0230.jpg
+  - /images/IMG_0231.jpg
+  - /images/IMG_0232.jpg
+  - /images/IMG_0234.jpg
 titre: Rolex Oyster Perpetual 'Candy' - 36 mm - 2024 - New
 marque: Rolex
 prix: 8 990 €
