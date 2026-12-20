@@ -17,6 +17,7 @@ etat: Neuve - Jamais portée
 contenu: "Complet : Boîte, carte, facture d'origine & accessoires"
 garantie: Manufacture
 nouveaute: true
+ordre: 2
 publie: true
 date: 2026-11-20
 ---
