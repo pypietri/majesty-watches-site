@@ -1,6 +1,11 @@
 ---
 photos:
   - /images/310.30.40.50.06.001.jpeg
+  - /images/IMG_0240.jpg
+  - /images/IMG_0241.jpg
+  - /images/IMG_0242.jpg
+  - /images/IMG_0243.jpg
+  - /images/IMG_0244.jpg
 titre: Omega Speedmaster « FIRST OMEGA IN SPACE » - 2024
 marque: Omega
 prix: 6 900
