@@ -16,7 +16,7 @@ boitier: 40 mm
 etat: Comme neuve
 contenu: "Complet : Boîte, carte & accessoires"
 garantie: MAJESTY WATCHES - 12 mois
-nouveaute: true
-publie: true
+nouveaute: false
+publie: false
 date: 2026-11-18
 ---
