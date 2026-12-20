@@ -17,6 +17,7 @@ etat: Comme neuf
 contenu: "Complet : Boîte, carte & accessoires"
 garantie: Manufacture
 nouveaute: false
+ordre: 11
 publie: true
 date: 2026-11-12
 ---
