@@ -17,6 +17,7 @@ etat: Excellent
 contenu: Boîte, livrets, hold-card, papiers de service Rolex, calendrier & tags
 garantie: MAJESTY WATCHES - 12 mois
 nouveaute: true
+ordre: 7
 publie: true
 date: 2026-11-16
 ---
