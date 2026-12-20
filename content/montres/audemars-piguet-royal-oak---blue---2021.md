@@ -17,7 +17,7 @@ etat: Très bon — Jamais polie
 contenu: "Complet : Boite, carte & accessoires"
 garantie: MAJESTY WATCHES - 12 mois
 nouveaute: true
-ordre: 2
+ordre: 4
 publie: true
 date: 2026-11-27
 ---
