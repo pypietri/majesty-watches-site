@@ -6,9 +6,9 @@ photos:
   - /images/IMG_0209.jpg
   - /images/IMG_0210.jpg
   - /images/IMG_0212.jpg
-titre: Rolex Daytona 'Ghost' - Oysterflex - 2022 - Mint [Discontinued]
+titre: Rolex Daytona 'Ghost' - Oysterflex - 2021 - Mint [Discontinued]
 marque: Rolex
-prix: 40 500 €
+prix: 40 900 €
 statut: Disponible
 reference: 116519LN
 annee: "2022"
