@@ -8,7 +8,7 @@ photos:
   - /images/montres/rolex-datejust-silver---36-mm---jubilee---1990-6.jpg
 titre: Rolex Datejust Silver - 36 mm - Jubilee - 1990 [Discontinued]
 marque: Rolex
-prix: 5 900 €
+prix: 5 990 €
 statut: Disponible
 reference: "16030"
 annee: "1984"
